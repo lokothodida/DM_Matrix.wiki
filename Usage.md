@@ -10,3 +10,35 @@ _Perform a query against matrix tables._
     $myquery = "select * from testable where id = 1";  
     $result=DM_query($myquery);
     echo '<pre>'.print_r($result,true).'</pre>';
+
+***
+
+DM_getSchema - get the main Schema
+ 
+DM_saveSchema - Save the schema out to an XML file schema.xml
+
+createSchemaFolder - create the base folder for the record files
+
+createRecord - Add a record/file to a table
+
+getNextRecord - returns the next record number in the table
+
+createSchemaTable - Create a new table
+
+dropSchemaTable - Delete a table
+
+addSchemaField - add a field to a table
+
+deleteSchemaField - Delete a field from a table
+
+getSchemaTable - return an array of a tables records. 
+
+DM_getRecord - get a single record from a table,  supplying tabel and id of record
+
+tableexists - check if a table exists 
+
+updateRecord - update a record 
+
+DM_createForm - create an input form from a table 
+
+DM_editForm - create a form for editing providing a record number. 
