@@ -1,3 +1,20 @@
+## Datatypes
+* int, integer, used for ID field
+* text, normal text box
+* textlong, full width Text Box
+* Checkbox, Checkbox.
+* slug, add a slug & title to the table
+* pages, a dropdown of the current Pages. 
+* templates, a dropdown of the current templates
+* dropdown, a dropdown that populates its values from another table. 
+* datepicker, a date picker field. 
+* datetimepicker, a date and time picker. 
+* image, an image selector field
+* filepicker, a file selector field
+* textarea, a plain textarea
+* codeeditor, a codemirror textarea
+* wysiwyg, a CKEditor enabled textarea. 
+
 ## Functions
 
 **DM_query(query,cache=true)**  
