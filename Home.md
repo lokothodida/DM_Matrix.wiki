@@ -10,6 +10,8 @@ type queries to retrive the date for you theme/plugin.
 
 [How it Works](wiki/How-It-Works)
 
+[Routing](wiki/Routing)
+
 [Getting Started](wiki/Getting-Started)
 
 [Usage](wiki/Usage)
