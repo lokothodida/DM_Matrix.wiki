@@ -8,6 +8,16 @@ Next setup a route in the routing table
     route = blog
     rewrite = blogger.php 
 
+Next setup a table called "blog" with the following fields: 
+
+    slug - slug
+    pubdate - datetimepicker
+    author - text
+    tags - text
+    content - wysiwyg
+
+Build your Blog header list ensuring the link is to http://yoursite.com/blog/slug
+
 When a page is requested for http://yoursite.com/blog/whatever-your-slug-name-is 
 
 The system will throw an error404 as it can't find the GS page "blog" 
