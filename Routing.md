@@ -30,7 +30,7 @@ The following code will fetch the corresponding blog entry on the "blogger.php" 
 
     <?php 
     $parts=explode('/',$uri);
-    $str=(string)$parts[2];
+    $str=(string)$parts[1];
     $myquery = "select * from blog where slug = '".$str."'"; 
     $result=DM_query($myquery);
     echo $result[0]['content'];
