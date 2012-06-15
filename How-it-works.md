@@ -9,6 +9,4 @@ Tables can have an unlimited number of records or can be limited to a set number
 
 On first run you will have a single table created for you '_routes' this is a system table for the routing functions. 
 
-### Create a new table
 
-To create a new table enter the table name 
