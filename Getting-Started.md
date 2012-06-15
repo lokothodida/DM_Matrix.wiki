@@ -9,5 +9,18 @@ To create a new table enter the table name and max number of records for the tab
 
 ### Adding Fields
 
-Once you have created a table you need to add your fields. 
+Once you have created a table you need to add your fields. The table will not be active until you add some fields, to do this click on the first icon on the 'options' column 
 
+![table info](http://www.digimute.com/wikiimages/tableinfo.png)
+
+You will be presented with the Add Field Form. 
+
+![add field](http://www.digimute.com/wikiimages/addfield.png)
+
+Enter the following information for each of the form values. 
+
+* Name - the name of the field, this should be just alphanumeric and underscores only. 
+* Type - The type of field, see below for field types. 
+* Label - Label to be displayed on the input form.
+* Description - A short description for your users to explain the field
+* Show in Table View - For some fields you can display the content in the front end table view. 
