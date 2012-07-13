@@ -47,3 +47,4 @@ To edit an existing field click the Edit Field button in the options column of t
 * - codeeditor, a codemirror textarea
 * - wysiwyg, a CKEditor enabled textarea. 
 
+You can reorder your fields by drag/dropping them to the order you wish and clicking "Save Field Order"
