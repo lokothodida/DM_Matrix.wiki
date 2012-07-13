@@ -1,5 +1,7 @@
-[Create Tables](https://github.com/n00dles/DM_Matrix/wiki/Create-Tables)
+[Create Tables](wiki/Create-Tables)
 
-[Add Records](https://github.com/n00dles/DM_Matrix/wiki/Add-Records)
+[Add Records](wiki/Add-Records)
 
-[Field Types](https://github.com/n00dles/DM_Matrix/wiki/Field-Types)
+[Field Types](wiki/Field-Types)
+
+[Routing](wiki/Routing)
