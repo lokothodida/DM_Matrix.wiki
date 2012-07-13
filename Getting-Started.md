@@ -1,1 +1,1 @@
-### Create a new table
+[Create Tables](https://github.com/n00dles/DM_Matrix/wiki/Create-Tables)
