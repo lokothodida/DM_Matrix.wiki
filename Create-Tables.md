@@ -27,24 +27,12 @@ Enter the following information for each of the form values.
 
 Click add to add the field to the table. 
 
-To edit an existing field click the Edit Field button in the options column of the field. 
+### Editing a field
+If you need to edit a field once defined click the edit field button and change as required. 
+If the table has no records you can edit the field name. 
 
-#### Field Types
+### Deleting a field
+To delete a field click the delete icon, and confirm. 
 
-* - int, integer, used for ID field
-* - text, normal text box
-* - textlong, full width Text Box
-* - Checkbox, Checkbox.
-* - slug, add a slug & title to the table
-* - pages, a dropdown of the current Pages. 
-* - templates, a dropdown of the current templates
-* - dropdown, a dropdown that populates its values from another table. 
-* - datepicker, a date picker field. 
-* - datetimepicker, a date and time picker. 
-* - image, an image selector field
-* - filepicker, a file selector field
-* - textarea, a plain textarea
-* - codeeditor, a codemirror textarea
-* - wysiwyg, a CKEditor enabled textarea. 
-
+### Re-Order Fields
 You can reorder your fields by drag/dropping them to the order you wish and clicking "Save Field Order"
