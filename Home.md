@@ -10,4 +10,4 @@ type queries to retrieve the date for you theme/plugin.
 
 [Usage](wiki/Usage)
 
-[Examples](Examples)
+[Examples](wiki/Examples)
