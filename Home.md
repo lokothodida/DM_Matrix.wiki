@@ -9,3 +9,5 @@ type queries to retrieve the date for you theme/plugin.
 [Getting Started](wiki/Getting-Started)
 
 [Usage](wiki/Usage)
+
+[Examples](Examples)
