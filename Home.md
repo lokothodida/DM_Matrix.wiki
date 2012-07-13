@@ -6,8 +6,6 @@ type queries to retrieve the date for you theme/plugin.
 
 ## Index
 
-[How it Works](wiki/How-It-Works)
-
 [Getting Started](wiki/Getting-Started)
 
 [Usage](wiki/Usage)
