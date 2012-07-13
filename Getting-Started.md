@@ -1,7 +1,7 @@
-[Create Tables](wiki/Create-Tables)
+[Create Tables](Create-Tables)
 
-[Add Records](wiki/Add-Records)
+[Add Records](Add-Records)
 
-[Field Types](wiki/Field-Types)
+[Field Types](Field-Types)
 
-[Routing](wiki/Routing)
+[Routing](Routing)
