@@ -25,9 +25,16 @@ _Perform a query against matrix tables._
 **Returns** Returns a named array containing result rows of query  
 **Example**  
 
+    // returns a single record 
     $myquery = "select * from testable where id = 1";  
-    $result=DM_query($myquery);
+    $result=DM_query($myquery,DM_SINGLE);
     echo '<pre>'.print_r($result,true).'</pre>';
+
+    // returns all records from the table 
+    $myquery = "select * from testable where id = 1";  
+    $result=DM_query($myquery,DM_MULTI);
+    echo '<pre>'.print_r($result,true).'</pre>';
+
 
 ***
 
