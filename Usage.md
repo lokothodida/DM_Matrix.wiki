@@ -31,7 +31,7 @@ _Perform a query against matrix tables._
     echo '<pre>'.print_r($result,true).'</pre>';
 
     // returns all records from the table 
-    $myquery = "select * from testable where id = 1";  
+    $myquery = "select * from testable";  
     $result=DM_query($myquery,DM_MULTI);
     echo '<pre>'.print_r($result,true).'</pre>';
 
