@@ -19,15 +19,45 @@ The identifier (i.e. the slug) will differ depending on the use of the comments 
 
 ``` haxes
 <?php
+  // initialize slug
   $slug = return_page_slug();
+
+  // POST query (done before the comments so that it gets shown as soon as its added)
+  if ($_SERVER['REQUEST_METHOD']=='POST') {
+    $_POST['slug'] = $slug;
+    $success = $var->createRecord('comments', $_POST);
+    if ($success) echo '<p class="success">Success! Your comment has been posted.</p>';
+    else          echo '<p class="error">Error! Your comment has not been posted. Try again later.</p>';
+  }
+
+  // load comments
   $comments = $var->query('SELECT * FROM comments WHERE slug = "'.$slug.'" ORDER BY date DESC');
   $comments = $var->formatQuery($comments, 'comments');
 ?>
+
 <script>
   $(document).ready(function(){
     $('#commentsbox').pajinate();
   });
 </script>
+
+<style>
+  // comments box
+  #commentsbox {}
+  // paginated links
+  #commentsbox .page_navigation {}
+  // comments wrapper
+  #commentsbox .comments {}
+  // individual comments
+  #commentsbox .comment {}
+    #commentsbox .comment .name {}
+    #commentsbox .comment .email {}
+    #commentsbox .comment .date {}
+    #commentsbox .comment .content {}
+  // form
+  #commentsbox form {}
+</style>
+
 <div id="commentsbox">
   <div class="page_navigation"></div>
   <div class="comments">
@@ -44,21 +74,9 @@ The identifier (i.e. the slug) will differ depending on the use of the comments 
     </div>
     <?php } ?>
   </div>
+  <form method="post">
+    <?php $var->displayForm('comments'); ?>
+    <button>Submit Form</button>
+  </form>
 </div>
-```
-
-### Displaying the form
-``` haxes
-<?php
-  if ($_SERVER['REQUEST_METHOD']=='POST') {
-    $success = $var->createRecord('comments', $_POST);
-    if ($success) echo '<p class="success">Success! Your message has been sent.</p>';
-    else          echo '<p class="error">Error! Your message has not been sent. Try again later.</p>';
-  }
-?>
-
-<form method="post">
-  <?php $var->displayForm('comments'); ?>
-  <button>Submit Form</button>
-</form>
 ```
