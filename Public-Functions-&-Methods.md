@@ -31,7 +31,19 @@ This function allows you to build the main structure that will hold your data: t
   );
 ```
 
-##### TheMatrix::renameTable()
+###### Example
+``` haxes
+$var->createTable('foo', $fields, 0, 0);
+```
+
+##### TheMatrix::renameTable($table, $name)
+  
+Allows you to rename a table. Provide the original name and then the new name. Returns true/false at the end. Will return false if either the table doesn't exist or the name you are giving is already taken.
+
+###### Example
+``` haxes
+$var->renameTable('foo', 'bar');
+```
 ##### TheMatrix::copyTable()
 ##### TheMatrix::emptyTable()
 ##### TheMatrix::deleteTable()
