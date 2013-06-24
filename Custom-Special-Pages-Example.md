@@ -15,5 +15,16 @@ Build a table with the following properties
 ### Plugin file
 ``` haxes
 <?php
+  # register plugin
+    register_plugin(
+      $thisfile,
+      'Dummy Custom Page',
+      '',
+      '',
+      '',
+      '',
+      'plugins',
+      'hello_world_show'  //main function (administration)
+    );
 ?>
 ```
