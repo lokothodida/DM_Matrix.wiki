@@ -11,6 +11,5 @@ Remember: these examples may be functional, but are not complete ready-made solu
 * [Comments](Comments-Example)
 * [Custom/Special Pages](Custom-Special-Pages-Example)
 * [Contact Form](Contact-Form-Example)
-* [Catalog](Catalog-Example)
 * [Shopping Cart](Shopping-Cart-Example)
 * Users
