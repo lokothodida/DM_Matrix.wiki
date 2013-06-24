@@ -20,25 +20,31 @@ The identifier (i.e. the slug) will differ depending on the use of the comments 
 ``` haxes
 <?php
   $slug = return_page_slug();
-  $comments = $var->query("SELECT * FROM comments WHERE slug = \'$slug\' ORDER BY date DESC");
-  $comments = formatQuery($comments, 'comments');
+  $comments = $var->query('SELECT * FROM comments WHERE slug = "'.$slug.'" ORDER BY date DESC');
+  $comments = $var->formatQuery($comments, 'comments');
 ?>
-
-<div id="comments">
-  <?php foreach ($comments as $comment) { ?>
-  <div class="comment">
-    <!--name-->
-      <span class="name"><?php echo $comment['name']; ?></span>
-    <!--email-->
-      <span class="email"><?php echo $comment['email']; ?></span>
-    <!--date-->
-      <span class="date"><?php echo $comment['date']; ?></span>
-    <!--content-->
-      <div class="content"><?php echo $comment['content']; ?></div>
+<script>
+  $(document).ready(function(){
+    $('#commentsbox').pajinate();
+  });
+</script>
+<div id="commentsbox">
+  <div class="page_navigation"></div>
+  <div class="comments">
+    <?php foreach ($comments as $comment) { ?>
+    <div class="comment">
+     <!--name-->
+        <span class="name"><?php echo $comment['name']; ?></span>
+      <!--email-->
+        <span class="email"><?php echo $comment['email']; ?></span>
+      <!--date-->
+        <span class="date"><?php echo $comment['date']; ?></span>
+      <!--content-->
+        <div class="content"><?php echo $comment['content']; ?></div>
+    </div>
+    <?php } ?>
   </div>
-  <?php } ?>
 </div>
-
 ```
 
 ### Displaying the form
