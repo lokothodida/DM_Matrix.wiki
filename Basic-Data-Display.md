@@ -28,7 +28,7 @@ You can use this process to output the field information as desired. The above e
 ```
 
 ### Pagination
-Some queries that you go through will require a break-up among pages. You have a client-side jQuery solution to this (pajinate) and a server side solution as well, for when the queries are large.
+Some queries that you go through will require a break-up among pages. You have a client-side jQuery solution to this ([pajinate](https://github.com/wesnolte/Pajinate)) and a server side solution as well, for when the queries are large.
 
 #### jQuery
 The best way to illustrate this is with a table example.
@@ -76,13 +76,7 @@ The best way to illustrate this is with a table example.
 The query is now an array that contains the results, paginated links and total number of results. To get a server-side version of the previous setup, use the following:
  
 ``` haxes
-<script>
-  $(document).ready(function() {
-    $('.pajinate').pajinate();
-  });
-</script>
-
-<table class="pajinate">
+<table>
   <thead>
     <tr>
       <th>
@@ -90,7 +84,7 @@ The query is now an array that contains the results, paginated links and total n
       </th>
     </tr>
   </thead>
-  <tbody class="content">
+  <tbody>
   <?php foreach ($results['results'] as $result) { ?>
     <tr>
       <td>
