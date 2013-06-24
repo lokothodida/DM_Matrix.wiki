@@ -12,7 +12,6 @@ Build a table with the following properties
 
 ### Displaying the form
 ``` haxes
-
 <?php
   if ($_SERVER['REQUEST_METHOD']=='POST') {
     $success = $var->createRecord('contact', $_POST);
