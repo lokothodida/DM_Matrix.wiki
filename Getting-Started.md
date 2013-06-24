@@ -7,4 +7,5 @@
 #### Data Entry & Manipulation
 * [Add Records](Add-Records)
 * [Edit Records](Edit-Records)
+* [Delete & Undo Records](Delete-&-Undo-Records)
 * [Routing](Routing)
