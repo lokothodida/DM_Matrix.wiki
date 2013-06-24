@@ -1,0 +1,1 @@
+This is a walk-through on how to set up a simple shopping cart. It uses The Matrix for the back-end data storage and the Javascript [simpleCart](http://simplecartjs.org/) script for the E-commerce integration.
