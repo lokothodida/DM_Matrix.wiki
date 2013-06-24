@@ -11,3 +11,45 @@ Build a table with the following properties
 * **Max Records**: 0
 
 ### Displaying the entries
+#### Initialize
+``` haxes
+<?php
+  $blog = $var->query("SELECT * FROM blog ORDER BY date DESC");
+  $blog = $var->formatQuery($blog, 'blog');
+  $blog = $var->paginateQuery($blog);
+?>
+```
+
+#### Display entries
+``` haxes
+<div class="pagination"><?php echo $entry['links']; ?></div>
+<?php foreach ($blog['results'] as $entry) { ?>
+  <h2>
+    <a href="/index.php?id=blog&entry=<?php echo $entry['id']; ?>"><?php echo $entry['title']; ?></a>
+  </h2>
+  <span class="date">
+    <?php echo $entry['date']; ?>
+  </span>
+  <div class="content">
+    <?php echo $entry['content']; ?>
+  </div>
+  <span class="tags">
+    <?php echo $entry['tags']; ?>
+  </span>
+<?php } ?>
+<div class="pagination"><?php echo $entry['links']; ?></div>
+```
+
+#### Display entry
+``` haxes
+<?php
+  $id = $_GET['entry'];   // id corresponds to blog entry; for this example we are just
+                          // assuming that it is in the GET array
+  $entry = $var->query("SELECT * FROM blog WHERE id = $id");
+?>
+
+<h2><?php echo $entry['title']; ?></h2>
+<span class="date"><?php echo $entry['tags']; ?></span>
+<div class="content"><?php echo $entry['content']; ?></div>
+<span class="tags"><?php echo $entry['tags']; ?></span>
+```
