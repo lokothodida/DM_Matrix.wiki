@@ -22,8 +22,8 @@ Note: this example presumes that The Matrix has been instantiated with the varia
 #### Example
 ``` haxe
 <form method="post">
-<?php $var->displayForm('foo'); ?>
-<button>Submit</button>
+  <?php $var->displayForm('foo'); ?>
+  <button>Submit</button>
 </form>
 ```
 
