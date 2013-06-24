@@ -29,36 +29,6 @@ This function allows you to build the main structure that will hold your data: t
         ),
         // more fields....
       );
-``` 
-    So you can technically create a quick set of basic text fields with the following array:
-    
-      $fields = array(
-        array('name'=>'field1', 'type'=>'text'),
-        array('name'=>'field2', 'type'=>'text'),
-        array('name'=>'field3', 'type'=>'text'),
-      );
-      
-    Upon table creation, the method returns a boolean true/false dependent on the success of the operation. You can then use this to display success/failure messages.
-    
-    Overall, use of the method should be as follows:
-``` haxes
-    $fields = array(
-      // your fields
-    );
-
-    $success = $plugin->createTable(
-      'tableName',  // table name
-      $fields,      // your fields
-      0,            // max records
-      0             // initial record ID (by default it is 0)
-    );
-      
-    if ($success) {
-      // success message
-    }
-    else {
-      // failure message
-    }
 ```
 
 ##### TheMatrix::renameTable()
