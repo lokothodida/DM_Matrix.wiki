@@ -16,7 +16,7 @@ Outside, all you need to do is call upon the deleteTable method.
 ?>
 ```
 
-## Backup
+## Backup & Restore
 As with any data-structure, the ability to back up the existing state of the structure is vital to its integrity. If something goes wrong, you need to be able to revert back to previous iterations to find out what caused the problem.
 
 #### Within The Matrix
@@ -31,3 +31,15 @@ Click 'Create Backup' to create a new backup of the current state of the table a
 The backups are stored as .zip files that you can download from the server at any time via FTP from the data/other/matrix directory.
 
 Clicking 'x' will delete said backup from the server. Clicking '#' will restore the table to the state of that specified .zip file (all newly created records since the backup's creation will be deleted).
+
+#### Outside of The Matrix
+**backupTable** and **restoreTable** are the two relevant methods to call upon in this case.
+``` haxes
+<?php
+  $var->backupTable('foo');   // backs up foo
+  $var->restoreTable('foo');  // restores foo to the latest backup
+  $var->restoreTable('foo', $directory, $file);  // restores foo to the backup specified in 
+                                                 // the $directory with filename $file
+                                                 // (no .zip extension)
+?>
+```
