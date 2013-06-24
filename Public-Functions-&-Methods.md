@@ -53,7 +53,14 @@ Provides a duplicate of the initial table, suffixed with '_copy' (if $newTable i
 $var->copyTable('foo');          // creates 'foo_copy'
 $var->copyTable('foo', 'bar');   // creates 'bar'
 ```
-##### TheMatrix::emptyTable()
+##### TheMatrix::emptyTable($table)
+  
+Lets you empty the table of its current data without also getting rid of the table. Mainly used if you want to start afresh. **Note**: this does not reset the 'id' counter back to 0, in case you need to restore the table back to its original state and end up overwriting new data.
+
+``` haxes  
+$var->emptyTable('foo'); // 'foo' will have no more records.
+```
+
 ##### TheMatrix::deleteTable($table)
   
 Empties the table then deletes its contents. Before doing so though, a backup of the current schema is automatically created, so if you accidentally invoke this function, there will always be a backup ready for you to roll back to.
