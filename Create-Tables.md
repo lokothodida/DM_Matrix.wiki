@@ -1,38 +1,43 @@
 ### Create a new table
 
 Select The Matrix Tab in the admin panel. 
-You will see a list of all your current tables, a system table '_routes' is created on the first run of the plugin. [See the routing page for more details...](https://github.com/n00dles/DM_Matrix/wiki/Routing)
+You will see a list of all your current tables, a system table '_routes' is created on the first run of the plugin.
 
-To create a new table enter the table name and max number of records for the table. Max number of records allows you to restrict the number of records your users can create in a table. 
+![manage-tables](https://f.cloud.github.com/assets/4363863/694008/75c400de-dca3-11e2-8348-3b72b520f6cb.png)
 
-![add table](http://www.digimute.com/wikiimages/addtable.png)
 
-### Adding Fields
+To create a new table, click 'Add Table' and a new panel will be made visible. It will ask you to fill in the table name and maximum number of records that the table will hold.
 
-Once you have created a table you need to add your fields. The table will not be active until you add some fields, to do this click on the first icon on the 'options' column 
+![add-table](https://f.cloud.github.com/assets/4363863/694015/aa541866-dca3-11e2-86e6-695141dd7f63.png)
 
-![table info](http://www.digimute.com/wikiimages/tableinfo.png)
+Click on 'Fields: +' to add (more) fields to your table. You can add/edit/reorder fields after the table has been created.
 
-You will be presented with the Add Field Form. 
+![add-field](https://f.cloud.github.com/assets/4363863/694024/e2ef3b92-dca3-11e2-96e5-a6447faa4c35.png)
 
-![add field](http://www.digimute.com/wikiimages/addfield.png)
+Once you are finished, click the 'Add Table' button below and your table will be created.
 
-Enter the following information for each of the form values. 
+### Adding & Editing Fields
 
-* Name - the name of the field, this should be just alphanumeric and underscores only. 
-* Type - The type of field, see below for field types. 
-* Label - Label to be displayed on the input form.
-* Description - A short description for your users to explain the field
-* Show in Table View - For some fields you can display the content in the front end table view. 
+To add/modify/reorder the fields of an existing table, click on the table from the main tab and click 'Fields'.
 
-Click add to add the field to the table. 
+![foo-fields](https://f.cloud.github.com/assets/4363863/694042/7e89d134-dca4-11e2-9029-f5a45a2779e1.png)
 
-### Editing a field
-If you need to edit a field once defined click the edit field button and change as required. 
-If the table has no records you can edit the field name. 
+Clicking the + will add new fields; clicking 'x' will delete them. Drag the fields to order them as desired. Hit 'Edit Fields' at the bottom of the page to save the changes.
 
-### Deleting a field
-To delete a field click the delete icon, and confirm. 
+#### Field Properties
 
-### Re-Order Fields
-You can reorder your fields by drag/dropping them to the order you wish and clicking "Save Field Order"
+Depending on how you want a particular field to be used, you'll want to configure its properties accordingly. The properties help to give specific functionality to the fields from within The Matrix's management panels.
+
+* **Name** - the name of the field, this should be just alphanumeric and dashes only. You can rename the field from this panel as well - renaming will fix the field name on all of your records.
+* **Type** - The type of field, see below for field types. 
+* **Label** - Label to be displayed on the input form.
+* **Description** - A short description for your users to explain the field (turns up as a placeholder for the field).
+* **Default** - default value for the field to take in the form (and given to the 'create record' function if the field is left empty).
+* **Field Size** - width of the field column in the Matrix table view.
+* **Cache** - whether or not the field values will be cached when queries are performed.
+* **Visibility** - determines whether or not the field is visible in the form.
+* **Table View** - determines whether or not the field is visible in the table view.
+* **Class** - class given to the field for the form view (useful for structuring the form in the admin panel. Can take the values 'Normal', 'Metadata Window (Left)', 'Metadata Window (Right)', 'Left' or 'Right'.
+* **Read Only** - determines whether or  not the field value can be changed from the form.
+
+#### Field Types
