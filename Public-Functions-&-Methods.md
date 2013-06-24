@@ -41,7 +41,7 @@ This function allows you to build the main structure that will hold your data: t
     Upon table creation, the method returns a boolean true/false dependent on the success of the operation. You can then use this to display success/failure messages.
     
     Overall, use of the method should be as follows:
-    
+``` haxes
     $fields = array(
       // your fields
     );
@@ -59,7 +59,7 @@ This function allows you to build the main structure that will hold your data: t
     else {
       // failure message
     }
-
+```
 
 ##### TheMatrix::renameTable()
 ##### TheMatrix::copyTable()
