@@ -4,7 +4,7 @@ This is a brief walk-through on how to set up a simple comments system.
 Build a table with the following properties
 * **Name**: comments
 * **Fields**:
-  * **Name:** slug, **Type**: text
+  * **Name:** slug, **Type**: text, **Visibility**: Invisible in form
   * **Name:** name, **Type**: textlong
   * **Name:** email, **Type**: email
   * **Name:** date, **Type**: datetimelocal, **Read Only**: readonly, **Visibility**: Invisible in form
