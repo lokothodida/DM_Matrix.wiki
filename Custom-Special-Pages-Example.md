@@ -23,7 +23,7 @@ Build a table with the following properties
       // initialize global variables and The Matrix
       global $id, $data_index;
       $mat = new TheMatrix;
-      $page = $mat->query("SELECT * FROM pages WHERE id = '$id'", "SINGLE");
+      $page = $mat->query("SELECT * FROM pages WHERE slug = '$id'", "SINGLE");
 
       // display the details if $page produces an array
       if (!empty($page)) {
