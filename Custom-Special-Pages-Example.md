@@ -93,7 +93,7 @@ Adding extra fields can be done just as you would add any other Matrix table fie
   }
 ```
 
-### Template file for content (e.g. assuming we have 3 
+### Template file for content
 ``` haxes
   <div class="published">
     Published by 
