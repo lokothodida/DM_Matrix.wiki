@@ -71,3 +71,34 @@ Build a table with the following properties
   add_action('error-404', array($dummy_custom_page, 'showPage'));
 ?>
 ```
+## Adding custom fields
+Adding extra fields can be done just as you would add any other Matrix table field. Implementing the field is slightly trickier. The below modifications to the class will solve the problem. We modify the class to load the content structured as we specify (in a template file in your 'dummy_custom_page/' directory) then create the template.
+
+* **Example of extra fields**:
+  * **Name:** category, **Type**: dropdowncustom
+  * **Name:** author, **Type**: users
+
+### Modification to class
+``` haxes
+  if (!empty($page)) {
+  ....
+    // start output buffering to store template file
+      ob_start(); 
+      include_once(GSPLUGINPATH.'dummy_custom_page/template.php');
+    // load content from buffer and store in variable
+      $content = ob_get_contents();
+      ob_end_clean();
+      $data_index->content  = $content;
+  ...
+  }
+```
+
+### Template file for content (e.g. assuming we have 3 
+``` haxes
+  <div class="published">
+    Published by 
+    <span class="author"><?php echo $page['author']; ?></span> in 
+    <span class="category"><?php echo $page['category']; ?></span>
+  </div>
+  <?php echo $page['content']; ?>
+```
