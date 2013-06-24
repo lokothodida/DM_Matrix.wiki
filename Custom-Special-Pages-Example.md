@@ -8,6 +8,7 @@ Build a table with the following properties
   * **Name:** slug, **Type**: slug
   * **Name:** tags, **Type**: tags
   * **Name:** template, **Type**: template
+  * **Name:** parent, **Type**: parent
   * **Name:** date, **Type**: datetimelocal
   * **Name:** content, **Type**: wysiwyg
 * **Max Records**: 0
@@ -19,6 +20,23 @@ Build a table with the following properties
     /* method called on 404 hook to display page content
      */
     public function showPage() {
+      // initialize global variables and The Matrix
+      global $id, $data_index;
+      $mat = new TheMatrix;
+      $page = $mat->query("SELECT * FROM pages WHERE id = '$id'", "SINGLE");
+
+      // display the details if $page produces an array
+      if (!empty($page)) {
+        $data_index->title    = $page['title'];
+        $data_index->date     = $page['date'];
+        $data_index->metak    = $page['tags'];
+        $data_index->meta     = '';
+        $data_index->url      = $page['slug'];
+        $data_index->content  = $page['content'];
+        $data_index->parent   = $page['parent'];
+        $data_index->template = $page['template'];
+        $data_index->private  = '';
+      }
     }
 
     /* admin panel
@@ -28,13 +46,13 @@ Build a table with the following properties
   }
 ?>
 ```
-### Plugin file (and class)
+### Plugin file
 ``` haxes
 <?php
-  # class
+  # load class
   require_once(GSPLUGINPATH.'dummy_custom_page/classes.php');
 
-  # instantiate your class
+  # instantiate class
   $dummy_custom_page = new DummyCustomPage;
 
   # register plugin
