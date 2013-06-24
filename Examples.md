@@ -2,7 +2,8 @@ Below are examples of how The Matrix can be implemented as a data-structure for 
 
 * [Blog](Blog-Example)
 * Banners
-* Comments system
+* Comments
 * Custom/Special Pages
+* [Contact Form](Contact-Form-Example)
 * Catalog
 * Users
