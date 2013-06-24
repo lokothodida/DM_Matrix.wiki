@@ -1,5 +1,7 @@
 #### Table Generation & Schema Manipulation
-* [Create Tables](Create-Tables)
+* [Creation](Create-Tables)
+* [Backup & Restoration](Table-Deletion,-Backups-&-Restoration#deletion)
+* [Deletion](Table-Deletion,-Backups-&-Restoration#backup--restore)
 * [Field Types](Field-Types)
 
 #### Data Entry & Manipulation
