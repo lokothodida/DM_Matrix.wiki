@@ -24,15 +24,19 @@ Build a table with the following properties
 ``` haxes
 <div class="pagination"><?php echo $entry['links']; ?></div>
 <?php foreach ($blog['results'] as $entry) { ?>
+  <!--title-->
   <h2>
     <a href="/index.php?id=blog&entry=<?php echo $entry['id']; ?>"><?php echo $entry['title']; ?></a>
   </h2>
+  <!--date-->
   <span class="date">
     <?php echo $entry['date']; ?>
   </span>
+  <!--content-->
   <div class="content">
     <?php echo $entry['content']; ?>
   </div>
+  <!--tags-->
   <span class="tags">
     <?php echo $entry['tags']; ?>
   </span>
@@ -47,9 +51,12 @@ Build a table with the following properties
                           // assuming that it is in the GET array
   $entry = $var->query("SELECT * FROM blog WHERE id = $id");
 ?>
-
-<h2><?php echo $entry['title']; ?></h2>
-<span class="date"><?php echo $entry['tags']; ?></span>
-<div class="content"><?php echo $entry['content']; ?></div>
-<span class="tags"><?php echo $entry['tags']; ?></span>
+<!--title-->
+  <h2><?php echo $entry['title']; ?></h2>
+<!--date-->
+  <span class="date"><?php echo $entry['tags']; ?></span>
+<!--content-->
+  <div class="content"><?php echo $entry['content']; ?></div>
+<!--tags-->
+  <span class="tags"><?php echo $entry['tags']; ?></span>
 ```
