@@ -13,7 +13,7 @@ Build a table with the following properties
   * **Name:** content, **Type**: wysiwyg
 * **Max Records**: 0
 
-### Class (presumably in a separate file)
+### Class (presumably in a separate file, e.g. 'dummy_custom_page/classes.php')
 ``` haxes
 <?php
   class DummyCustomPage {
