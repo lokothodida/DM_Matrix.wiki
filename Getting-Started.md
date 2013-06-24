@@ -1,7 +1,8 @@
-[Create Tables](Create-Tables)
+#### Table Generation & Schema Manipulation
+* [Create Tables](Create-Tables)
+* [Field Types](Field-Types)
 
-[Add Records](Add-Records)
-
-[Field Types](Field-Types)
-
-[Routing](Routing)
+#### Data Entry & Manipulation
+* [Add Records](Add-Records)
+* [Edit Records](Edit-Records)
+* [Routing](Routing)
