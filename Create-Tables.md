@@ -58,3 +58,11 @@ Depending on how you want a particular field to be used, you'll want to configur
 * **datetimelocal** - datetime-local text field (easy date and time picking - replaced datepicker and datetimepicker).
 * **dropdown** - dropdown takes values from another existing table. You must select a field column as well (the options will correspond to the column values).
 * **dropdowncustom** - lets you define a custom dropdown list (you specify the options).
+* **checkbox** - lets you define multiple options for checkboxes
+* **bbcodeeditor** - gives a text editor (MarkItUp) geared for BBCode markup (useful for comments, forums, etc...)
+* **wikieditor** - gives a text editor (MarkItUp) geared for Wiki markup
+* **markdowneditor** - gives a text editor (MarkItUp) geared for Markdown (markup)
+* **wysiwyg** - gives a rich HTML text editor (CKEditor)
+* **codeeditor** - gives a code editor with syntax highlighting (CodeMirror)
+* **imagepicker** - gives a 'Browse' button to let you pick images existing on the server (CKEditor)
+* **filepicker** - gives a 'Browse' button to let you pick files existing on the server (CKEditor)
