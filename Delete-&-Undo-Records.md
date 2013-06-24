@@ -4,13 +4,29 @@ Find the desired record from the table view. On the right hand side of its row y
 
 IMAGE
 
-### Outside The Matrix
-*deleteRecord* will do the job, so long as you know the record id.
+#### Outside The Matrix
+Method **deleteRecord** will do the job, so long as you know the record id.
 
+##### Example
 ``` haxes
 <?php
   $table = 'foo';
   $id = 0;
   $var->deleteRecord($table, $id);
+?>
+```
+
+### Undo
+Any time that you delete a record, a copy of the record's schema will be saved into the current session (which is flushed once you close the browser). If the record's schema is there in the session, you can undo the latest change to that record.
+
+#### Within The Matrix
+
+#### Outside The Matrix
+##### Example
+``` haxes
+<?php
+  $table = 'foo';
+  $id = 0;
+  $var->undoRecord($table, $id);
 ?>
 ```
