@@ -54,37 +54,46 @@ $var->copyTable('foo');          // creates 'foo_copy'
 $var->copyTable('foo', 'bar');   // creates 'bar'
 ```
 ##### TheMatrix::emptyTable()
-##### TheMatrix::deleteTable()
+##### TheMatrix::deleteTable($table)
+  
+Empties the table then deletes its contents. Before doing so though, a backup of the current schema is automatically created, so if you accidentally invoke this function, there will always be a backup ready for you to roll back to.
+  
+###### Example
+``` haxes
+$var->deleteTable('foo');
+```
+
 ##### TheMatrix::getBackups($table, $directory, $file)
   
-  Returns an array of the available backups from the directory specified (default is 'data/other/matrix') and with the file name provided (a '*' can be used as a wildcard
-  for searching for file names; the default is just 'tablename_*').
+Returns an array of the available backups from the directory specified (default is 'data/other/matrix') and with the file name provided (a '*' can be used as a wildcard for searching for file names; the default is just 'tablename_*').
   
-    EXAMPLE
-    $plugin->getBackups('foo');                           // returns all backups in 'data/other/matrix' for foo with the prefix 'foo_'
-    $plugin->getBackups('foo', 'data/foo/backups');       // returns all backups in 'data/foo/backups' with the prefix 'foo_'
-    $plugin->getBackups('foo', 'data/foo/backups', '*');  // returns all backups in 'data/foo/backups' (regardless of prefix)
+``` haxes
+$var->getBackups('foo');                           // returns all backups in 'data/other/matrix' for foo with the prefix 'foo_'
+$var->getBackups('foo', 'data/foo/backups');       // returns all backups in 'data/foo/backups' with the prefix 'foo_'
+$var->getBackups('foo', 'data/foo/backups', '*');  // returns all backups in 'data/foo/backups' (regardless of prefix)
+```
     
-  The array returned is sorted by the modification date of the backup and contains the timestamp of the backup's creation, the name of the file and the direct url link
-  to the backup file.
+The array returned is sorted by the modification date of the backup and contains the timestamp of the backup's creation, the name of the file and the direct url link to the backup file.
   
-    EXAMPLE
+###### Example
+``` haxes
+array (size=3)
+  0 => 
     array (size=3)
-      0 => 
-        array (size=3)
-          'date' => string 'Tue, 18 Jun 2013 14:23:09 +0000' (length=31)
-          'link' => string 'http://yourdomain.com/data/foo/backups/foo_1371565389.zip' (length=64)
-          'file' => string 'foo2_1371565389.zip' (length=19)
-      1 => 
-        array (size=3)
-          'date' => string 'Tue, 18 Jun 2013 14:21:59 +0000' (length=31)
-          'link' => string 'http://yourdomain.com/data/foo/backups/foo_1371565319.zip' (length=64)
-          'file' => string 'foo2_1371565319.zip' (length=19)
-      2 => 
-        array (size=3)
-          'date' => string 'Tue, 18 Jun 2013 14:16:48 +0000' (length=31)
-          'link' => string 'http://yourdomain.com/data/foo/backups/foo_1371565008.zip' (length=64)
-          'file' => string 'foo2_1371565008.zip' (length=19)
+      'date' => string 'Tue, 18 Jun 2013 14:23:09 +0000' (length=31)
+      'link' => string 'http://yourdomain.com/data/foo/backups/foo_1371565389.zip' (length=64)
+      'file' => string 'foo2_1371565389.zip' (length=19)
+  1 => 
+    array (size=3)
+      'date' => string 'Tue, 18 Jun 2013 14:21:59 +0000' (length=31)
+      'link' => string 'http://yourdomain.com/data/foo/backups/foo_1371565319.zip' (length=64)
+      'file' => string 'foo2_1371565319.zip' (length=19)
+  2 => 
+    array (size=3)
+      'date' => string 'Tue, 18 Jun 2013 14:16:48 +0000' (length=31)
+      'link' => string 'http://yourdomain.com/data/foo/backups/foo_1371565008.zip' (length=64)
+      'file' => string 'foo2_1371565008.zip' (length=19)
+```
 
 
 ##### TheMatrix::backupTable($table, $directory, $file)
