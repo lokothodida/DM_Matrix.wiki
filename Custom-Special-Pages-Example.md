@@ -86,9 +86,8 @@ Adding extra fields can be done just as you would add any other Matrix table fie
       ob_start(); 
       include_once(GSPLUGINPATH.'dummy_custom_page/template.php');
     // load content from buffer and store in variable
-      $content = ob_get_contents();
+      $data_index->content = ob_get_contents();
       ob_end_clean();
-      $data_index->content  = $content;
   ...
   }
 ```
