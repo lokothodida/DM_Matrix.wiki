@@ -7,7 +7,7 @@ $var = new TheMatrix;
 * [Blog](Blog-Example)
 * [Content Slider](Content-Slider-Example)
 * [Comments](Comments-Example)
-* Custom/Special Pages
+* [Custom/Special Pages](Custom-Special-Pages-Example)
 * [Contact Form](Contact-Form-Example)
 * Catalog
 * Users
