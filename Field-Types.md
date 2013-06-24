@@ -1,47 +1,28 @@
 The following Field types are available in TheMatrix. 
 
-### int
-This is used internally for the ID of the record. It should only accept Numbers. 
-
-### text, textlong
-This field accepts alpha-numeric text. 
-
-### checkbox
-A single checkbox entry. Values are saved as 0-Off, 1-On
-
-### slug
-This field accepts only the following characters, 'a-z', 'A-Z', '0-9' and '_' (underscore)
-It is used to generate a slug type entry for the routing functions. 
-
-### pages
-Displays a dropdown of the current pages that exists in GetSimple. Can be used to link a record to a page. 
-
-### templates
-Displays a dropdown of the current template files available. Can be used to link a record to a particular template. 
-
-### dropdown
-When selected you will be presented with a dropdown of the existing Matrix Tables. Select a Table and then a field from that table. On the Record entry screen you will be presented with a dropdown of the records from that table. Values are saved as the ID of the record selected. 
-
-### datepicker 
-Displays a DatePicker dialog, values are saved in Unix Time format. 
-
-### datetimepicker 
-Displays a DatePicker dialog with extra options to select a time, values are saved in Unix Time format. 
-
-### image
-Displays a text box with a browse button. Click the 'Browse' to select an image from the system. A small thumbnail will be displayed as well as the location of the file. 
-
-### filepicker
-Same as above but for all file types. 
-
-### textarea
-A freeform textarea. Data is encoded before save.
-
-### codeeditor
-A CodeMirror textarea. Data is encoded before save. 
-
-### wysiwyg
-A CKeditor area. All options defined in GSCONFIG will be enabled. 
-
-
- 
+#### Field Types
+* **text** - regular text field.
+* **password** - encodes the value when saved using sha1 and values are hidden with *** in the field).
+* **int** - numeric field.
+* **email** - text field with HTML5 validation for email addresses.
+* **url** - text field with HTML5 validation for URLs.
+* **textlong** - longer text field (automatically takes a class that looks like a title in the admin panel (like Page Titles).
+* **textarea** - textarea field (useful for larger amounts of data to be held).
+* **tags** - textarea configured for tags.
+* **slug** - text field that slugifies the content once the data is saved.
+* **pages** - dropdown with the slug of the existing pages.
+* **users** - dropdown with a list of the current GetSimple users.
+* **template** - dropdown with a list of the current templates for the current theme.
+* **themes** - dropdown with a list of the currently installed themes.
+* **components** - dropdown with a list of the existing components.
+* **datetimelocal** - datetime-local text field (easy date and time picking - replaced datepicker and datetimepicker).
+* **dropdown** - dropdown takes values from another existing table. You must select a field column as well (the options will correspond to the column values).
+* **dropdowncustom** - lets you define a custom dropdown list (you specify the options).
+* **checkbox** - lets you define multiple options for checkboxes
+* **bbcodeeditor** - gives a text editor (MarkItUp) geared for BBCode markup (useful for comments, forums, etc...)
+* **wikieditor** - gives a text editor (MarkItUp) geared for Wiki markup
+* **markdowneditor** - gives a text editor (MarkItUp) geared for Markdown (markup)
+* **wysiwyg** - gives a rich HTML text editor (CKEditor)
+* **codeeditor** - gives a code editor with syntax highlighting (CodeMirror)
+* **imagepicker** - gives a 'Browse' button to let you pick images existing on the server (CKEditor)
+* **filepicker** - gives a 'Browse' button to let you pick files existing on the server (CKEditor)
