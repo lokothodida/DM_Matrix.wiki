@@ -10,25 +10,25 @@ This function allows you to build the main structure that will hold your data: t
 * The fields:  the various data types that your records will be able to take (e.g. a title may be 'text', a date may be 'datetimelocal', an integer may be 'int', etc...) This parameter must be an array. Said array will be of the following structure in order to successfully build all of your fields in the desired order:
      
 ``` haxes 
-      $fields = array(
-        // each field requires an array of the following structure)
-        array(
-          'name'       => 'Your_field_name',         // name of your field (MANDATORY - avoid spaces or special characters)
-          'type'       => 'yourfieldtype',           // type of field (MANDATORY - choose from the available options (visible in the dropdown))
-          'desc'       => 'Your field description',  // description for field -- becomes placeholder for field content (OPTIONAL)
-          'label'      => 'Your field label',        // label that appears in forms (OPTIONAL)
-          'default'    => 'Default content',         // default content that will fill the field when a record is created (OPTIONAL)
-          'cacheindex' => '1',                       // dictates whether the field's value will be cached when performing the query (OPTIONAL. Takes value 0 for no and 1 for yes) 
-          'table'      => '_routes',                 // for type 'dropdown' -> the table that the dropdown will pull record values from (MANDATORY iff dropdown is the field type)
-          'row'        => 'id',                      // for type 'dropdown' -> the table FIELD that the dropdown will pull record values from (MANDATORY iff dropdown is the field type)
-          'options'    => '',                        // for type 'dropdowncustom' -> the values that can be selected from the dropdown menu (separate each option with a line break, e.g. "\n"). (MANDATORY iff 'dropdowncustom' is the field type)
-          'path'       => '',                        // for type 'imageupload' -> relative path from root of GS installation to where images will be uploaded (MANDATORY iff 'imageupload' is the field type)
-          'size'       => '50'                       // size of the field in The Matrix table view (OPTIONAL)
-          'visibility' => '1'                        // visibility of the field in The Matrix table view (1 = visible, 0 = hidden; OPTIONAL)
-          'class'      => ''                         // class given to field when a form is built using the buildForm() method (primarily for generating admin panel forms; OPTIONAL)
-        ),
-        // more fields....
-      );
+  $fields = array(
+    // each field requires an array of the following structure)
+    array(
+      'name'       => 'Your_field_name',         // name of your field (MANDATORY - avoid spaces or special characters)
+      'type'       => 'yourfieldtype',           // type of field (MANDATORY - choose from the available options (visible in the dropdown))
+      'desc'       => 'Your field description',  // description for field -- becomes placeholder for field content (OPTIONAL)
+      'label'      => 'Your field label',        // label that appears in forms (OPTIONAL)
+      'default'    => 'Default content',         // default content that will fill the field when a record is created (OPTIONAL)
+      'cacheindex' => '1',                       // dictates whether the field's value will be cached when performing the query (OPTIONAL. Takes value 0 for no and 1 for yes) 
+      'table'      => '_routes',                 // for type 'dropdown' -> the table that the dropdown will pull record values from (MANDATORY iff dropdown is the field type)
+      'row'        => 'id',                      // for type 'dropdown' -> the table FIELD that the dropdown will pull record values from (MANDATORY iff dropdown is the field type)
+      'options'    => '',                        // for type 'dropdowncustom' -> the values that can be selected from the dropdown menu (separate each option with a line break, e.g. "\n"). (MANDATORY iff 'dropdowncustom' is the field type)
+      'path'       => '',                        // for type 'imageupload' -> relative path from root of GS installation to where images will be uploaded (MANDATORY iff 'imageupload' is the field type)
+      'size'       => '50'                       // size of the field in The Matrix table view (OPTIONAL)
+      'visibility' => '1'                        // visibility of the field in The Matrix table view (1 = visible, 0 = hidden; OPTIONAL)
+      'class'      => ''                         // class given to field when a form is built using the buildForm() method (primarily for generating admin panel forms; OPTIONAL)
+    ),
+    // more fields....
+  );
 ```
 
 ##### TheMatrix::renameTable()
