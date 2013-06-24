@@ -26,6 +26,16 @@ This assumes that you have some sort of Javascript loaded to do the sliding for 
   });
 </script>
 
+<style>
+  #slider {}
+  #slider .viewport {}
+  #slider .buttons {}
+  #slider .next {}
+  #slider .disable {}
+  #slider .overview {}
+  #slider .overview li {}
+</style>
+
 <div id="slider">
   <a class="buttons prev" href="#">left</a>
     <div class="viewport">
