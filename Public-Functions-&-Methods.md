@@ -55,7 +55,38 @@ $var->copyTable('foo', 'bar');   // creates 'bar'
 ```
 ##### TheMatrix::emptyTable()
 ##### TheMatrix::deleteTable()
-##### TheMatrix::getBackups()
+##### TheMatrix::getBackups($table, $directory, $file)
+  
+  Returns an array of the available backups from the directory specified (default is 'data/other/matrix') and with the file name provided (a '*' can be used as a wildcard
+  for searching for file names; the default is just 'tablename_*').
+  
+    EXAMPLE
+    $plugin->getBackups('foo');                           // returns all backups in 'data/other/matrix' for foo with the prefix 'foo_'
+    $plugin->getBackups('foo', 'data/foo/backups');       // returns all backups in 'data/foo/backups' with the prefix 'foo_'
+    $plugin->getBackups('foo', 'data/foo/backups', '*');  // returns all backups in 'data/foo/backups' (regardless of prefix)
+    
+  The array returned is sorted by the modification date of the backup and contains the timestamp of the backup's creation, the name of the file and the direct url link
+  to the backup file.
+  
+    EXAMPLE
+    array (size=3)
+      0 => 
+        array (size=3)
+          'date' => string 'Tue, 18 Jun 2013 14:23:09 +0000' (length=31)
+          'link' => string 'http://yourdomain.com/data/foo/backups/foo_1371565389.zip' (length=64)
+          'file' => string 'foo2_1371565389.zip' (length=19)
+      1 => 
+        array (size=3)
+          'date' => string 'Tue, 18 Jun 2013 14:21:59 +0000' (length=31)
+          'link' => string 'http://yourdomain.com/data/foo/backups/foo_1371565319.zip' (length=64)
+          'file' => string 'foo2_1371565319.zip' (length=19)
+      2 => 
+        array (size=3)
+          'date' => string 'Tue, 18 Jun 2013 14:16:48 +0000' (length=31)
+          'link' => string 'http://yourdomain.com/data/foo/backups/foo_1371565008.zip' (length=64)
+          'file' => string 'foo2_1371565008.zip' (length=19)
+
+
 ##### TheMatrix::backupTable($table, $directory, $file)
   
 Backs up the schema of the selected table and dumps its records and schema into a zip file. $directory sets where the zip file will end up (default is 'false', which puts it in the 'data/other/matrix' directory) and $file dictates the file name (default is 'false', which sets it to 'tablename_unixtimestamp'). The schema in the zip is given the name 'tablename_schema.xml'.
