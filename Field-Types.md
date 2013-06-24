@@ -1,6 +1,5 @@
 The following Field types are available in TheMatrix. 
 
-#### Field Types
 * **text** - regular text field.
 * **password** - encodes the value when saved using sha1 and values are hidden with *** in the field).
 * **int** - numeric field.
