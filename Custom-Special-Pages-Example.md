@@ -12,9 +12,31 @@ Build a table with the following properties
   * **Name:** content, **Type**: wysiwyg
 * **Max Records**: 0
 
-### Plugin file
+### Class (presumably in a separate file)
 ``` haxes
 <?php
+  class DummyCustomPage {
+    /* method called on 404 hook to display page content
+     */
+    public function showPage() {
+    }
+
+    /* admin panel
+     */
+    public function admin() {
+    }
+  }
+?>
+```
+### Plugin file (and class)
+``` haxes
+<?php
+  # class
+  require_once(GSPLUGINPATH.'dummy_custom_page/classes.php');
+
+  # instantiate your class
+  $dummy_custom_page = new DummyCustomPage;
+
   # register plugin
     register_plugin(
       $thisfile,
@@ -24,7 +46,10 @@ Build a table with the following properties
       '',
       '',
       'plugins',
-      'hello_world_show'  //main function (administration)
+       array($dummy_custom_page, 'admin')
     );
+
+  # actions/hooks
+  add_action('error-404', array($dummy_custom_page, 'showPage'));
 ?>
 ```
