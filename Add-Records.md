@@ -27,7 +27,7 @@ Note: this example presumes that The Matrix has been instantiated with the varia
 </form>
 ```
 
-Ensure that the method attribute has been set to 'post' and that you have a 'Submit' button. Once the query has been sent, the server then needs to use the post data to then input the values into the database. The following code will do that:
+Ensure that the method attribute has been set to 'post' and that you have a 'Submit' button. Once the query has been sent, the server needs to use the post data to then input the values into the database. The following code will do that:
 
 ``` haxe
 if ($_SERVER['REQUEST_METHOD']=='POST') {
