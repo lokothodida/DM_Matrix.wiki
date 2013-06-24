@@ -44,11 +44,28 @@ Allows you to rename a table. Provide the original name and then the new name. R
 ``` haxes
 $var->renameTable('foo', 'bar');
 ```
-##### TheMatrix::copyTable()
+##### TheMatrix::copyTable($table, $newTable)
+  
+Provides a duplicate of the initial table, suffixed with '_copy' (if $newTable is left blank). You can give it any name that you wish.
+  
+###### Example
+``` haxes
+$var->copyTable('foo');          // creates 'foo_copy'
+$var->copyTable('foo', 'bar');   // creates 'bar'
+```
 ##### TheMatrix::emptyTable()
 ##### TheMatrix::deleteTable()
 ##### TheMatrix::getBackups()
-##### TheMatrix::backupTable()
+##### TheMatrix::backupTable($table, $directory, $file)
+  
+Backs up the schema of the selected table and dumps its records and schema into a zip file. $directory sets where the zip file will end up (default is 'false', which puts it in the 'data/other/matrix' directory) and $file dictates the file name (default is 'false', which sets it to 'tablename_unixtimestamp'). The schema in the zip is given the name 'tablename_schema.xml'.
+  
+###### Example
+``` haxes
+$var->backupTable('foo');                               // @ Tue, 18 Jun 2013 13:44:13 GMT, 'foo_1371563053.zip' would be created and sent to 'data/other/matrix'
+$var->backupTable('foo', 'data/foo/backups');           // @ Tue, 18 Jun 2013 13:44:13 GMT, 'foo_1371563053.zip' would be created and sent to 'data/foo/backups'
+$var->backupTable('foo', 'data/foo/backups', 'foo1');   // 'foo1.zip' would be created and sent to 'data/foo/backups'
+```
 
 ### Fields
 
