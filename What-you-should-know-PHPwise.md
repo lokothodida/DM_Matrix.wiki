@@ -6,6 +6,6 @@ Arrays
 
 Loops
 
-Purpose of XML
+XML
 
 Classes
