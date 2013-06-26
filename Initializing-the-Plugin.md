@@ -89,7 +89,7 @@ This is the basic structure of your main php file.
    */
  
   // load all PHP includes
-  foreach (glob(GSPLUGINPATH.$thisfile.'/php/*.php') as $php) {
+  foreach (glob(GSPLUGINPATH.'dummy/php/*.php') as $php) {
     $php = realpath($php);
     if ($php!=realpath(__FILE__)) {
       include_once($php);
