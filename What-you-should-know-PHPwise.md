@@ -70,6 +70,7 @@ While loops say 'while this condition is being met, do this'.
      $i++; // (same as writing $i = $i + 1, meaning increase $i by 1)
   }
 ?>
+```
 
 The above loop will output 01234, because as long as $i is less than 5, it will output the value of $i (which increases at the end of each loop cycle thanks to the $i++ line. These loops are very easy to mess up because the initial and terminating conditions are not always explicitly clear. If we hasn't put the $i++ in there, this would have resulted in an infinite loop, as $i would never increase and would hence always be less than 5. As such, while loops are not the most preferred loops to use when iterating over a particular set of data.
 
@@ -98,7 +99,36 @@ For loops (in the sense that we will be using them) are essentially more explici
   }
 ?>
 ```
+#### Foreach
 
-XML
+Finally the most important loop of them all (in our cases). Foreach loops are specially designed to tackle arrays. They let us loop through each item in the array and perform any given action that we want. It works by setting up a temporary variable that holds the contents of the current array item in the loop and changing that variable as we walk through the loop. This piece of code will let us output the whole contents of the array, instead of having to output each value based on their key.
+``` haxes
+<?php
+  $array = array('Item 1', 'Item 2', 'Item 3'); // same array we had before
+  foreach ($array as $value) {
+    echo $value;
+  }
+?>
+```
 
-Classes
+So the loop says 'Walk through each array item. At each stage, give the item the variable $value, then output $value on the page'.
+
+If they keys of the array are in any way important (regardless of whether they are indexed or associative), you can also utilize them in the foreach loop by changing the syntax slightly.
+
+<?php
+  $array = array('item-1' => 'Item 1', 'item-2' => 'Item 2', 'item-3' => 'Item 3');
+  foreach ($array as $key => $value) {
+    echo $key.' : '.$value.'<br/>';
+  }
+?>
+```
+
+**Note**: you can give the $key and $value variables any name that you want - they don't have to be $key and $value specifically. However, realize that they should not take the names of existing variables, otherwise you will overwrite them!
+
+### Conditionals
+
+
+
+### XML
+
+### Classes
