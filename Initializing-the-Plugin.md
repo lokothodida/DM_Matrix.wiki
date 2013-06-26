@@ -36,8 +36,9 @@ So assuming that we have a plugin called 'dummy', our plugin structure might loo
       - it_IT.php
    - include (directory - houses any php files you might need) 
       - .htaccess (with one line: Deny from all)
-      - admin.class.php
-      - display.class.php
+      - dummy.class.php (main class that subsumes all of the necessariy includes)
+      - admin.class.php (class for building admin-end functions)
+      - display.class.php (class for displaying plugin content on the front-end (e.g. as pages))
 ```
 
 Again, this is just an example structure that you may want to adopt.
