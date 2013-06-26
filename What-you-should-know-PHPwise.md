@@ -101,7 +101,7 @@ For loops (in the sense that we will be using them) are essentially more explici
 ```
 #### Foreach
 
-Finally the most important loop of them all (in our cases). Foreach loops are specially designed to tackle arrays. They let us loop through each item in the array and perform any given action that we want. It works by setting up a temporary variable that holds the contents of the current array item in the loop and changing that variable as we walk through the loop. This piece of code will let us output the whole contents of the array, instead of having to output each value based on their key.
+Finally the most important loop of them all (in our case). Foreach loops are specially designed to tackle arrays. They let us loop through each item in the array and perform any given action that we want. It works by setting up a temporary variable that holds the contents of the current array item in the loop and changing that variable as we walk through the loop. This piece of code will let us output the whole contents of the array, instead of having to output each value based on their key.
 ``` haxes
 <?php
   $array = array('Item 1', 'Item 2', 'Item 3'); // same array we had before
@@ -157,6 +157,73 @@ You can extend if statements using 'elseif':
 
 If statements can be used within all the different loop types as well, so you can change the output during a particular loop based on conditions that you specify.
 
-### XML
+### Functions
+
+All of the coding that we have talked about thus far are basically instructions. Sets of instructions issued to the server for the PHP parser to analyze. Functions let us automate a set of instructions that we would otherwise have to copy and paste repeatedly, saving us a lot of tedium and frustration in the long run. Functions have to be declared with a prefix 'function', and can take any number of parameters (variables) that can be passed directly into the function for analysis.
+
+``` haxes
+<?php
+  function foo($var) {
+    if ($var==0) {
+      echo '$var is 0';
+    }
+    else {
+      echo '$var is not 0';
+    }
+  }
+
+  foo(0); // outputs '$var is 0'
+  foo(21); // outputs '$var is not 0'
+?>
+```
+
+GetSimple relies on functions so that users and developers can access certain data and output content. All of the template functions and plugin hooks/actions are examples of this.
+
+### Scope
+
+Scope is about what domain in which a variable is affected. For example:
+
+``` haxes
+<?php
+  $var = 0;
+
+  function foo() {
+   echo $var;
+  }
+
+  foo();
+?>
+```
+
+This code will produce an error. This is because the scope of $var within a function is native to that function itself, i.e. it is **local**. As such, there is technically no $var variable to echo.
+
+**Global** variables can be accessed from anywhere in the script (once they exist). If a piece of code is not within a function, it is considered global, and hence affects global variables/constants/functions. To call a global variable from inside a function, you must first declare it as global.
+
+``` haxes
+<?php
+  $var = 0;
+
+  function foo() {
+   global $var;
+   echo $var;
+  }
+
+  foo();
+?>
+```
+
+So that piece of code would evaluate correctly. The confusing thing about scope however is the following:
+
+* Variables within a function are local, unless declared otherwise
+* Constants within a function are global (if they have been defined globally)
+* Constants defined within functions are also global (so there are no local constants, unless we are talking about PHP classes (covered below)
+* Functions, unless a part of a class, are global
+* So once a function is defined (globally), you can access it from within another function
+
+They might not be confusing to everyone, but those facts are important to know (especially for the final heading).
 
 ### Classes
+
+
+
+### XML
