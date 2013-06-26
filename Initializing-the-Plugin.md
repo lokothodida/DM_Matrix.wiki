@@ -117,6 +117,8 @@ This is the basic structure of your main php file.
         // initialize objects
         $this->admin   = new DummyAdmin;
         $this->display = new DummyDisplay;
+
+        // ...
       }
     
       // display (front-end)
