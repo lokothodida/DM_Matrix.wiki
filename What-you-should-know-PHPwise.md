@@ -54,7 +54,50 @@ Associative arrays are custom defined keys (often taking strings instead of nume
 
 When you call the query() method from The Matrix, the result is in fact an associative array, where the array keys are the field names and the values are the record values.
 
-Loops
+### Loops
+
+Loops allow you to repeatedly do a particular action so long as particular condition is met. This allows you to quickly perform (what would be) tedious actions _dynamically_ that you would otherwise have to do manually. You could use a loop to output numbers 1-100 for example, without needing to write out the numbers yourself. There are 4 main loop types, but there is one particular loop that you will find yourself using most often in The Matrix.
+
+#### While
+
+While loops say 'while this condition is being met, do this'.
+
+``` haxes
+<?php
+  $i = 0; // just a variable we've set up
+  while ($i<5) {
+     echo $i;
+     $i++; // (same as writing $i = $i + 1, meaning increase $i by 1)
+  }
+?>
+
+The above loop will output 01234, because as long as $i is less than 5, it will output the value of $i (which increases at the end of each loop cycle thanks to the $i++ line. These loops are very easy to mess up because the initial and terminating conditions are not always explicitly clear. If we hasn't put the $i++ in there, this would have resulted in an infinite loop, as $i would never increase and would hence always be less than 5. As such, while loops are not the most preferred loops to use when iterating over a particular set of data.
+
+#### Do While
+
+This is mainly here for completion, but **do while** loops are just while loops that always execute at least once. In a while loop, if the conditions are never met, the loop never executes, but with a do while loop, you are guaranteed to have one execution.
+
+``` haxes
+<?php
+  $i = 0;
+  do {
+    echo $i;
+  }
+  while ($i>0); // since $i = 0, this condition will never be the case, but it will be executed once
+?>
+```
+
+#### For
+
+For loops (in the sense that we will be using them) are essentially more explicitly structured while loops. You are forced to specify initial conditions, continuation/termination conditions and incrementing conditions from the start, which lessens the chance of you causing an infinite loop (as a result of absent mindedly forgetting one of the three essential conditions). The below is an example of the first while loop we had, rewritten as a for loop.
+
+``` haxes
+<?php
+  for ($i=0; $i<5; $i++) {
+    echo $i;
+  }
+?>
+```
 
 XML
 
