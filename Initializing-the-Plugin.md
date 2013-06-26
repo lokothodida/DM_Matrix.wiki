@@ -1,6 +1,6 @@
 So you've read up on your PHP now and understand some of the essential tools required to start developing a GetSimple plugin. Let's hop to it then!
 
-Plugin structure
+## Plugin structure
 
 GetSimple plugins are stored in the /plugins directory of the installation. A well build plugin tends to be made up of the following files:
 
@@ -43,8 +43,95 @@ So assuming that we have a plugin called 'dummy', our plugin structure might loo
 
 Again, this is just an example structure that you may want to adopt.
 
-Setting up your class
+## PHP files
 
-Main PHP file
+### dummy.php
+
+This is the basic structure of your main php file.
+
+``` haxes
+<?php
+/* DUMMY PLUGIN
+ * DUMMY PLUGIN DESCRIPTION
+ */
+
+# requires
+  require_once(GSPLUGINPATH.'dummy/php/dummy.class.php');
+  
+# class instantiation
+  $dummy = new Dummy; // instantiate class
+
+# register plugin
+  register_plugin(
+    $dummy::ID,             // id
+    $dummy::NAME,           // name
+    $dummy::VERSION,        // version
+    $dummy::AUTHOR,         // author
+    $dummy::URL,            // url
+    $dummy::DESC,           // description
+    $dummy::PAGE,           // page type - on which admin tab to display
+    array($dummy, 'admin')  // main function (administration)
+  );
+
+# activate actions/filters
+  # front-end
+    add_action('error-404', array($dummy, 'display')); // display for plugin
+  # back-end
+    add_action($dummy::PAGE.'-sidebar', 'createSideMenu' , array($dummy::ID, $dummy::SIDEBAR)); // sidebar link
+?>
+```
+
+### dummy.class.php
+
+``` haxes
+<?php
+  /* Class for subsuming your various plugin pieces into one include file
+   */
+ 
+  // load all PHP includes
+  foreach (glob(GSPLUGINPATH.$thisfile.'/php/*.php') as $php) {
+    $php = realpath($php);
+    if ($php!=realpath(__FILE__)) {
+      include_once($php);
+    }
+  }
+   
+  class Dummy {
+    # constants
+      const ID      = 'dummy';
+      const NAME    = 'Dummy Plugin';
+      const VERSION = '1.0';
+      const AUTHOR  = 'Author';
+      const URL     = 'http://';
+      const DESC    = 'Description';
+      const PAGE    = 'plugins';
+      const SIDEBAR = 'Dummy Settings';
+    
+    # properties
+      private $admin;
+      private $display;
+    
+    # methods
+      // constructor
+      public function __construct() {
+        // initialize objects
+        $this->admin   = new DummyAdmin;
+        $this->display = new DummyDisplay;
+      }
+    
+      // display (front-end)
+      public function display() {
+        // ...
+      }
+    
+      // admin panel (back-end)
+      public function admin() {
+        // ...
+      }
+  }
+?>
+```
+
+## Main PHP file
 
 Custom template displays
