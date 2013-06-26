@@ -114,7 +114,7 @@ Finally the most important loop of them all (in our cases). Foreach loops are sp
 So the loop says 'Walk through each array item. At each stage, give the item the variable $value, then output $value on the page'.
 
 If they keys of the array are in any way important (regardless of whether they are indexed or associative), you can also utilize them in the foreach loop by changing the syntax slightly.
-
+``` haxes
 <?php
   $array = array('item-1' => 'Item 1', 'item-2' => 'Item 2', 'item-3' => 'Item 3');
   foreach ($array as $key => $value) {
@@ -127,7 +127,35 @@ If they keys of the array are in any way important (regardless of whether they a
 
 ### Conditionals
 
+This is arguably the most important feature of any programming language - the ability to change an output based on a particular condition, i.e. if x is the case, do 'this', otherwise do 'that'. If/else statements let you do this.
+``` haxes
+<?php
+  $i = 0;
+  if ($i == 0) {
+    echo 'i is 0';
+  }
+  else {
+    echo 'i is not 0';
+  }
+```
 
+You can extend if statements using 'elseif':
+
+``` haxes
+<?php
+  $i = 0;
+  if ($i == 0) {
+    echo 'i is 0';
+  }
+  elseif ($i == 1) {
+    echo 'i is 1';
+  }
+  else {
+    echo 'i is not 0 or 1';
+  }
+```
+
+If statements can be used within all the different loop types as well, so you can change the output during a particular loop based on conditions that you specify.
 
 ### XML
 
