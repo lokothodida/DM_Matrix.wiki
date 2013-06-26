@@ -89,7 +89,7 @@ This is the basic structure of your main php file.
    */
  
   // load all PHP includes
-  foreach (glob(GSPLUGINPATH.'dummy/php/*.php') as $php) {
+  foreach (glob(dirname(__FILE__).'/*.php') as $php) {
     $php = realpath($php);
     if ($php!=realpath(__FILE__)) {
       include_once($php);
@@ -121,6 +121,9 @@ This is the basic structure of your main php file.
     
       // display (front-end)
       public function display() {
+        // load essential globals for changing the 404 error messages
+        global $id, $data_index;
+
         // ...
       }
     
