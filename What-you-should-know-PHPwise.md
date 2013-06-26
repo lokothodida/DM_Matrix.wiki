@@ -216,14 +216,18 @@ So that piece of code would evaluate correctly. The confusing thing about scope 
 
 * Variables within a function are local, unless declared otherwise
 * Constants within a function are global (if they have been defined globally)
-* Constants defined within functions are also global (so there are no local constants, unless we are talking about PHP classes (covered below)
+* Constants defined within functions are **also** global (so there are no local constants, unless we are talking about PHP classes, covered later)
 * Functions, unless a part of a class, are global
 * So once a function is defined (globally), you can access it from within another function
 
 They might not be confusing to everyone, but those facts are important to know (especially for the final heading).
 
-### Classes
+### Object Oriented PHP
 
+So scope can easily mess up a script that one is writing if they don't have a clear idea of which scope they are using. Many PHP developers discourage the use of purely global coding and encourage a different approach - one where you can set up your code without worrying about whether its variables impact or change important existing ones: in essence, it lets you develop the code in isolation and implement it how you want to. This is Object Oriented PHP programming.
 
+I cannot do a solid yet succinct writeup of OOP here, so you will most certainly need to do that reading elsewhere. What I will say is this: make an effort to understand it, because when I explain how to develop plugins, I will be doing so from within an OOP framework, not a global one.
 
 ### XML
+
+XML is the main data format for GetSimple
