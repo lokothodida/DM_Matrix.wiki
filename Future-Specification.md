@@ -30,7 +30,7 @@ if (matrix_table_exists('blog')) {
 ```
 
 ### `bool matrix_create_table(string $name, array $params)`
-Create a table with given parameters $params. Returns `true` on success.
+Create a table with given parameters `$params`. Returns `true` on success.
 
 ```php
 $create = matrix_create_table('blog', array(
@@ -50,7 +50,7 @@ $create = matrix_create_table('blog', array(
 ```
 
 ### `bool matrix_edit_table(string $name, array $params)`
-Update a table with $params. Any fields set to `false` will be deleted. Returns `true` on success.
+Update a table with `$params`. Any fields set to `false` will be deleted. Returns `true` on success.
 
 ```php
 $edit = matrix_edit_table('blog', array(
@@ -78,8 +78,8 @@ $delete = matrix_delete_table('blog');
 Gets the schema of a given table.
 
 ```
-fields => array of fields of the table
-max => maximum number of records for the table
+fields     => array of fields of the table
+maxrecords => maximum number of records for the table
 ```
 
 ```php
@@ -114,7 +114,10 @@ $results = matrix_query(array(
   'orderby' => '-pubdate',
 
   // LIMIT 5
-  'limit'   => 5
+  'limit'   => 5,
+
+  // OFFSET 5 (skip first 5 entries)
+  'offset' => 5
 ));
 
 foreach ($results as $result['results']) {
@@ -133,7 +136,7 @@ $create = matrix_create_record('articles', array(
 ));
 ```
 
-### `bool matrix_edit_record(string $table, int $id, array $data)`,
+### `bool matrix_edit_record(string $table, int $id, array $data)`
 Edits record in `$table` with id `$id`, using `$data`. Returns `true` on success. 
 
 ```php
@@ -156,7 +159,7 @@ Returns record data in `$table` with id `$id`. Returns `false` if the record doe
 $article = matrix_get_record('articles', 4);
 
 if ($article) {
-  // ...
+  echo $article['title'];
 }
 ```
 
@@ -166,8 +169,8 @@ Displays a form for creating a record in $table.
 
 ```php
 echo '<form action="create_entry.php" method="post">';
-matrix_get_create_form('blog');
-echo '<input type="submit" value="Create Entry"/>';
+  matrix_get_create_form('blog');
+  echo '<input type="submit" value="Create Entry"/>';
 echo '</form>';
 ```
 
@@ -176,7 +179,7 @@ Displays a form for editing a record in $table with id $id.
 
 ```php
 echo '<form action="edit_entry.php" method="post">';
-matrix_get_create_form('blog', 5);
-echo '<input type="submit" value="Update Entry"/>';
+  matrix_get_edit_form('blog', 5);
+  echo '<input type="submit" value="Update Entry"/>';
 echo '</form>';
 ```
