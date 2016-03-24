@@ -116,7 +116,7 @@ $results = matrix_query(array(
   // LIMIT 5
   'limit'   => 5,
 
-  // OFFSET 5 (skip first 5 entries)
+  // OFFSET 5
   'offset' => 5
 ));
 
@@ -163,6 +163,16 @@ if ($article) {
 }
 ```
 
+### `array matrix_get_next_record(string $table)`
+Returns data in `$table` of the latest record. Returns `false` if table is empty or doesn't exist. 
+
+```php
+$article = matrix_get_next_record('articles');
+
+if ($article) {
+  echo $article['title'];
+}
+```
 ## Forms
 ### `matrix_get_create_form(string $table)`
 Displays a form for creating a record in $table.
